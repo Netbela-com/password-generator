@@ -26,7 +26,7 @@ export type Settings = {
 export const DEFAULT_SETTINGS: Settings = {
     mode: "password",
     password: {
-        length: 20,
+        length: 24,
         lowercase: true,
         uppercase: true,
         numbers: true,

@@ -100,7 +100,7 @@ export default function Generator() {
                         role="tab"
                         aria-selected={settings.mode === id}
                         onClick={() => apply({ ...settings, mode: id })}
-                        className={`rounded-xl px-3 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                        className={`rounded-xl px-1 py-3 min-h-11 text-xs min-[380px]:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                             settings.mode === id ? "bg-secondary text-zinc-950" : "text-zinc-400 hover:text-zinc-100"
                         }`}
                     >
@@ -110,8 +110,8 @@ export default function Generator() {
             </div>
 
             {/* Result */}
-            <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
-                <output aria-live="polite" className="block min-h-14 font-mono text-xl leading-relaxed break-all text-zinc-100 selection:bg-secondary/30">
+            <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 sm:p-5">
+                <output aria-live="polite" className="block min-h-14 font-mono text-lg sm:text-xl leading-relaxed break-all text-zinc-100 selection:bg-secondary/30">
                     {[...value].map((char, index) => (
                         <span key={index} className={/\d/.test(char) ? "text-secondary" : /[^\p{L}\s]/u.test(char) ? "text-primary" : undefined}>
                             {char}
@@ -122,7 +122,7 @@ export default function Generator() {
                 <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
                     <button
                         onClick={() => copy(value)}
-                        className="rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-zinc-950 transition-opacity hover:opacity-90 cursor-pointer"
+                        className="rounded-xl bg-accent px-4 py-3 text-sm font-bold text-zinc-950 transition-opacity hover:opacity-90 cursor-pointer"
                     >
                         {copied ? "Gekopieerd!" : "Kopiëren"}
                     </button>
@@ -130,7 +130,7 @@ export default function Generator() {
                         onClick={regenerate}
                         aria-label="Nieuwe genereren"
                         title="Nieuwe genereren"
-                        className="rounded-xl border border-zinc-700 px-3 text-zinc-300 transition-colors hover:border-zinc-500 hover:text-white cursor-pointer"
+                        className="rounded-xl border border-zinc-700 px-3.5 text-zinc-300 transition-colors hover:border-zinc-500 hover:text-white cursor-pointer"
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -166,7 +166,7 @@ export default function Generator() {
                         {...LIMITS.password}
                         onChange={(length) => patch("password", { length })}
                     />
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2 sm:gap-3">
                         {CHARACTER_CLASSES.map((name) => (
                             <Toggle
                                 key={name}
@@ -177,7 +177,7 @@ export default function Generator() {
                                 onChange={(checked) => patch("password", { [name]: checked })}
                             />
                         ))}
-                        <div className="col-span-2">
+                        <div className="min-[360px]:col-span-2">
                             <Toggle
                                 label="Lastig leesbare tekens vermijden (i, l, 1, I, o, O, 0)"
                                 checked={settings.password.excludeAmbiguous}
@@ -198,13 +198,13 @@ export default function Generator() {
                     />
                     <fieldset>
                         <legend className="text-sm font-medium text-zinc-400 mb-2">Scheidingsteken</legend>
-                        <div className="grid grid-cols-4 gap-2">
+                        <div className="grid grid-cols-2 min-[380px]:grid-cols-4 gap-2">
                             {SEPARATORS.map((separator) => (
                                 <button
                                     key={separator}
                                     aria-pressed={settings.passphrase.separator === separator}
                                     onClick={() => patch("passphrase", { separator })}
-                                    className={`rounded-xl border px-2 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                                    className={`rounded-xl border px-2 py-3 min-h-11 text-xs font-medium transition-colors cursor-pointer ${
                                         settings.passphrase.separator === separator
                                             ? "border-secondary text-secondary bg-secondary/10"
                                             : "border-zinc-800 text-zinc-400 hover:text-zinc-200"
@@ -215,7 +215,7 @@ export default function Generator() {
                             ))}
                         </div>
                     </fieldset>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2 sm:gap-3">
                         <Toggle
                             label="Hoofdletters"
                             checked={settings.passphrase.capitalize}
@@ -242,7 +242,7 @@ export default function Generator() {
                 <div>
                     <div className="flex justify-between items-center mb-2">
                         <h2 className="text-sm font-medium text-zinc-400">Recent gekopieerd</h2>
-                        <button onClick={() => setHistory([])} className="text-xs text-zinc-500 hover:text-zinc-200 cursor-pointer">
+                        <button onClick={() => setHistory([])} className="-my-2 -mr-2 p-2 text-xs text-zinc-500 hover:text-zinc-200 cursor-pointer">
                             Wissen
                         </button>
                     </div>
@@ -250,7 +250,7 @@ export default function Generator() {
                         {history.map((item) => (
                             <li key={item} className="flex items-center justify-between gap-3 rounded-xl bg-zinc-950/50 border border-zinc-800 px-3 py-2">
                                 <span className="font-mono text-xs text-zinc-300 truncate">{item}</span>
-                                <button onClick={() => copy(item)} className="shrink-0 text-xs font-bold text-secondary hover:text-white cursor-pointer">
+                                <button onClick={() => copy(item)} className="shrink-0 -my-2 -mr-2 p-2 text-xs font-bold text-secondary hover:text-white cursor-pointer">
                                     Kopieer
                                 </button>
                             </li>
@@ -276,7 +276,7 @@ function Slider({ label, value, min, max, onChange }: { label: string; value: nu
                 max={max}
                 value={value}
                 onChange={(event) => onChange(Number(event.target.value))}
-                className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-secondary"
+                className="w-full h-6 cursor-pointer accent-secondary"
             />
         </label>
     );
@@ -285,7 +285,7 @@ function Slider({ label, value, min, max, onChange }: { label: string; value: nu
 function Toggle({ label, checked, disabled, onChange }: { label: string; checked: boolean; disabled?: boolean; onChange: (checked: boolean) => void }) {
     return (
         <label
-            className={`flex items-center gap-3 p-3 rounded-xl bg-zinc-950/50 border border-zinc-800 transition-colors ${
+            className={`flex items-center gap-3 p-3 min-h-11 min-w-0 rounded-xl bg-zinc-950/50 border border-zinc-800 transition-colors ${
                 disabled ? "opacity-60" : "cursor-pointer hover:bg-zinc-800/50"
             }`}
         >
@@ -294,9 +294,9 @@ function Toggle({ label, checked, disabled, onChange }: { label: string; checked
                 checked={checked}
                 disabled={disabled}
                 onChange={(event) => onChange(event.target.checked)}
-                className="w-4 h-4 accent-secondary"
+                className="w-4 h-4 shrink-0 accent-secondary"
             />
-            <span className="text-xs font-medium text-zinc-300">{label}</span>
+            <span className="min-w-0 text-xs font-medium text-zinc-300">{label}</span>
         </label>
     );
 }

@@ -16,7 +16,7 @@ const structuredData = {
 
 export default function Home() {
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-zinc-950 px-4 py-10 font-sans text-zinc-200">
+        <div className="flex flex-col items-center justify-center min-h-dvh bg-zinc-950 px-3 sm:px-4 py-8 sm:py-10 font-sans text-zinc-200">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
             <div className="mb-8">
@@ -26,12 +26,12 @@ export default function Home() {
             </div>
 
             <main className="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden">
-                <div className="bg-gradient-to-br from-secondary/25 via-zinc-900 to-primary/20 px-6 pt-8 pb-5">
+                <div className="bg-gradient-to-br from-secondary/25 via-zinc-900 to-primary/20 px-5 sm:px-6 pt-7 sm:pt-8 pb-5">
                     <h1 className="text-xl font-bold text-zinc-50 tracking-tight">Wachtwoord Generator</h1>
                     <p className="mt-1 text-xs text-zinc-400">Gemaakt in uw browser — uw wachtwoorden worden niet verzonden of opgeslagen.</p>
                 </div>
 
-                <div className="p-6 space-y-6">
+                <div className="p-4 sm:p-6 space-y-6">
                     <GeneratorLoader />
 
                     <div className="text-sm text-zinc-400 space-y-2">
