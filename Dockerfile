@@ -3,6 +3,8 @@ FROM node:24-alpine AS builder
 
 WORKDIR /app
 
+ENV NEXT_TELEMETRY_DISABLED=1
+
 # Copy package.json and package-lock.json
 COPY package*.json ./
 
@@ -22,6 +24,10 @@ WORKDIR /app
 
 # Set to production environment
 ENV NODE_ENV=production
+# Listen on every interface; the standalone server otherwise binds to the
+# container hostname only, which the health check below cannot reach.
+ENV HOSTNAME=0.0.0.0
+ENV NEXT_TELEMETRY_DISABLED=1
 
 # Create a non-root user to run the app
 RUN addgroup --system --gid 1001 nodejs && \
@@ -41,5 +47,8 @@ USER nextjs
 # Expose the port the app will run on
 EXPOSE 3000
 
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s \
+    CMD wget -qO /dev/null http://127.0.0.1:3000/ || exit 1
+
 # Set the command to run the app
-CMD ["node", "server.js", "-H", "0.0.0.0"]
+CMD ["node", "server.js"]

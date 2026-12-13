@@ -1,0 +1,10 @@
+.git
+.github
+node_modules
+.next
+out
+.env
+.env.*
+npm-debug.log*
+README.md
+images
