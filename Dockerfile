@@ -14,6 +14,10 @@ RUN npm ci
 # Copy the rest of the code
 COPY . .
 
+# Lint first: a failure here fails the build, so a broken commit never
+# replaces the running version. The build itself type-checks.
+RUN npm run lint
+
 # Build the Next.js application
 RUN npm run build
 
