@@ -1,5 +1,5 @@
 # Stage 1: Building the code
-FROM node:23-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -16,7 +16,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Run the app with minimal image
-FROM node:23-alpine AS runner
+FROM node:24-alpine AS runner
 
 WORKDIR /app
 
@@ -29,7 +29,6 @@ RUN addgroup --system --gid 1001 nodejs && \
 
 # Copy necessary files from builder stage
 COPY --from=builder /app/next.config.ts ./
-COPY --from=builder /app/public ./public
 COPY --from=builder /app/package.json ./package.json
 
 # Copy the standalone output directory

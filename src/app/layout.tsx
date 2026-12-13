@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Head from "next/head";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -14,50 +13,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "Password Generator",
-    description: "Password generator build with Next.js",
+    metadataBase: new URL("https://password.netbela.com"),
+    title: "Wachtwoord Generator | Netbela",
+    description:
+        "Genereer sterke, veilige wachtwoorden, wachtzinnen en pincodes online met Netbela. Kies lengte, gebruik cijfers, symbolen, hoofdletters en meer.",
+    keywords: ["wachtwoord generator", "sterke wachtwoorden", "wachtzin", "online tool", "password generator", "security", "Netbela"],
+    robots: { index: true, follow: true },
+    alternates: { canonical: "/" },
 };
 
-export default function RootLayout({
-                                       children,
-                                   }: Readonly<{
-    children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
         <html lang="nl">
-        <Head>
-            <title>Wachtwoord Generator | Netbela</title>
-            <meta
-                name="description"
-                content="Genereer sterke, veilige wachtwoorden online met Netbela. Kies lengte, gebruik cijfers, symbolen, hoofdletters en meer."
-            />
-            <meta
-                name="keywords"
-                content="wachtwoord generator, sterke wachtwoorden, online tool, password generator, security, Netbela"
-            />
-            <meta name="robots" content="index, follow" />
-            <link rel="canonical" href="https://password.netbela.com" />
-
-            {/* Structured Data */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "WebApplication",
-                        "name": "Netbela Wachtwoord Generator",
-                        "url": "https://password.netbela.com",
-                        "description":
-                            "Maak sterke en veilige wachtwoorden online met Netbela",
-                        "applicationCategory": "SecurityApplication",
-                        "operatingSystem": "Web",
-                    }),
-                }}
-            />
-        </Head>
-        <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
-        </body>
+            <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
         </html>
     );
 }
